@@ -4,15 +4,66 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {% include seo.html %}
-  <meta name="theme-color" content="#f7f8f5">
+  <meta name="theme-color" content="#f8f9f7" id="theme-color-meta">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('research-theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = saved || (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+        var meta = document.getElementById('theme-color-meta');
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#0f1514' : '#f8f9f7');
+      } catch (e) {}
+    })();
+  </script>
   <link rel="stylesheet" href="{{ '/assets/css/research.css' | relative_url }}?v={{ site.time | date: '%s' }}">
   <script src="{{ '/assets/js/research.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header"><a class="wordmark" href="#home">SZ<span> / Research</span></a><nav aria-label="Main navigation"><a href="#research">Research</a><a href="#projects">Open source</a><a href="#publications">Publications</a><a href="#background">Background</a><a href="#contact">Contact ↗</a></nav></header>
-  <main id="main">{{ content }}</main>
-  <footer><span>Shiyue Zhao · 赵世越</span><span>Embodied intelligence · Robotics · Learning</span><a href="#home">Back to top ↑</a></footer>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="#home" aria-label="Shiyue Zhao Homepage">
+        SZ<span class="wordmark-sub"> / Research</span>
+      </a>
+      <div class="header-actions">
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href="#research">Research</a>
+          <a href="#projects">Open Source</a>
+          <a href="#publications">Publications</a>
+          <a href="#background">Background</a>
+          <a href="#playground">Playground</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <button
+          type="button"
+          id="theme-toggle"
+          class="theme-toggle"
+          aria-label="Toggle color theme"
+          title="Switch light / dark theme"
+        >
+          <span class="theme-icon theme-icon-sun" aria-hidden="true">☀</span>
+          <span class="theme-icon theme-icon-moon" aria-hidden="true">☾</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    {{ content }}
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Shiyue Zhao · <span lang="zh">赵世越</span></span>
+      <span>Embodied Intelligence · Robotics · Learning</span>
+      <a href="#home">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <button type="button" id="back-to-top" class="back-to-top" aria-label="Back to top" title="Back to top" hidden>↑</button>
   <div id="cite-toast" role="status" aria-live="polite"></div>
 </body>
 </html>
