@@ -30,6 +30,32 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
+  // All three clips remain available if JavaScript is disabled.
+  const demos = document.querySelector('.demos');
+  if (demos) {
+    const controls = demos.querySelector('.demo-controls');
+    const clips = Array.from(demos.querySelectorAll('video'));
+    const buttons = clips.map(function (clip, index) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = clip.getAttribute('aria-label');
+      button.addEventListener('click', function () { selectClip(index); });
+      controls.appendChild(button);
+      return button;
+    });
+
+    function selectClip(index) {
+      clips.forEach(function (clip, i) {
+        if (i !== index) clip.pause();
+        clip.hidden = i !== index;
+        buttons[i].setAttribute('aria-pressed', String(i === index));
+      });
+    }
+
+    selectClip(0);
+    controls.hidden = false;
+  }
+
   /* ------------------------------------------------------------------------
      2. Publication search & category filter (All / Journal / Conference)
      ------------------------------------------------------------------------ */

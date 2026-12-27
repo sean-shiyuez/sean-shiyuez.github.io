@@ -181,6 +181,11 @@ main,
   padding-right: 32px;
 }
 
+/* Keep the rotated portrait rings inside the page’s scroll area. */
+main {
+  overflow-x: clip;
+}
+
 /* Header */
 .site-header {
   position: sticky;
@@ -286,10 +291,10 @@ main,
 /* Hero */
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 256px;
+  grid-template-columns: minmax(0, 1fr) 310px;
   gap: 64px;
   align-items: center;
-  padding: 76px 0 68px;
+  padding: 52px 0;
 }
 
 .eyebrow {
@@ -311,9 +316,13 @@ main,
 }
 
 .hero h1 {
-  font-size: clamp(42px, 5.8vw, 66px);
-  font-weight: 600;
+  font: 400 clamp(44px, 6.6vw, 86px)/1.06 Georgia, serif;
+  letter-spacing: -0.055em;
   margin-bottom: 0;
+}
+
+.hero h1 em {
+  color: var(--accent);
 }
 
 .chinese-name {
@@ -333,7 +342,7 @@ main,
 }
 
 .hero .bio {
-  max-width: 600px;
+  max-width: 640px;
   font-size: 15.5px;
   margin-bottom: 12px;
   color: var(--ink-secondary);
@@ -398,13 +407,32 @@ main,
 }
 
 .portrait {
-  margin: 0;
+  position: relative;
+  isolation: isolate;
+  margin: 0 auto;
+  width: 82%;
+}
+
+.portrait::before,
+.portrait::after {
+  content: "";
+  position: absolute;
+  inset: 6% -12%;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  transform: rotate(-38deg) scaleX(1.10) scaleY(.86);
+  z-index: -1;
+}
+
+.portrait::after {
+  transform: rotate(-38deg) scaleX(1.20) scaleY(.93);
+  background: radial-gradient(circle at 15.8% 16.8%, var(--accent) 0 4px, transparent 5px);
 }
 
 .portrait-frame {
   padding: 6px;
   border: 1px solid var(--line);
-  border-radius: 128px 128px 16px 16px;
+  border-radius: 50%;
   background: var(--surface);
   box-shadow: var(--shadow-sm);
 }
@@ -414,19 +442,9 @@ main,
   height: auto;
   aspect-ratio: 4 / 5;
   object-fit: cover;
-  border-radius: 122px 122px 11px 11px;
+  border-radius: 50%;
   filter: saturate(0.92);
   display: block;
-}
-
-.portrait figcaption {
-  margin-top: 14px;
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  text-align: center;
-  color: var(--muted);
 }
 
 /* Sections */
@@ -462,7 +480,6 @@ main,
 }
 
 /* Research Grid */
-.research-grid,
 .project-grid,
 .playground-grid {
   display: grid;
@@ -470,7 +487,6 @@ main,
   gap: 18px;
 }
 
-.research-card,
 .project-card,
 .playground-card {
   display: flex;
@@ -483,7 +499,6 @@ main,
   transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
 }
 
-.research-card:hover,
 .project-card:hover,
 .playground-card:hover {
   border-color: var(--line-strong);
@@ -491,24 +506,9 @@ main,
   box-shadow: var(--shadow-md);
 }
 
-.research-card .number {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  color: var(--accent);
-  display: block;
-  margin-bottom: 22px;
-}
-
-.research-card h3 {
-  margin-bottom: 10px;
-}
-
-.research-card p {
-  font-size: 14.5px;
-  line-height: 1.65;
-  margin-bottom: 0;
+#research {
+  border: 0;
+  padding-top: 0;
 }
 
 /* Selected Work */
@@ -568,26 +568,32 @@ main,
 
 /* Featured Dataset */
 .dataset {
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr);
+  overflow: hidden;
   background: var(--dataset-bg);
   color: var(--dataset-ink);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  padding: 32px;
-  border-radius: var(--radius-lg);
-  margin-bottom: 20px;
+  border-radius: 20px;
+  margin-bottom: 54px;
 }
 
-.dataset-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 28px;
-  flex-wrap: wrap;
+.dataset-copy {
+  padding: clamp(24px, 3vw, 38px);
+  align-self: center;
+}
+
+.dataset img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
 }
 
 .dataset h3 {
   color: var(--dataset-ink);
-  font-size: 24px;
-  margin-bottom: 12px;
+  font: 400 clamp(31px, 3vw, 41px)/1.12 Georgia, serif;
+  margin-bottom: 14px;
 }
 
 .dataset p {
@@ -605,8 +611,8 @@ main,
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px 18px;
-  margin-top: 6px;
+  gap: 12px 20px;
+  margin-top: 22px;
 }
 
 .dataset-btn {
@@ -637,33 +643,55 @@ main,
   color: #ffffff;
 }
 
-.video-grid {
+.demos {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-  margin-top: 26px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr);
+  gap: 30px;
+  align-items: center;
+  margin-bottom: 24px;
 }
 
-.video-grid figure {
-  margin: 0;
-  min-width: 0;
+.demo-copy h3 {
+  margin-bottom: 10px;
 }
 
-.video-grid video {
-  width: 100%;
+.demo-copy p {
+  font-size: 15px;
+}
+
+.demo-controls {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.demo-controls button {
+  border: 1px solid var(--line-strong);
+  border-radius: 20px;
+  background: var(--surface);
+  padding: 8px 12px;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.demo-controls button:hover {
+  border-color: var(--accent);
+}
+
+.demo-controls button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--surface);
+  border-color: var(--accent);
+}
+
+.demo-videos video {
   display: block;
+  width: 100%;
+  aspect-ratio: 1000 / 360;
+  border-radius: var(--radius-md);
   background: var(--dataset-surface);
-  border-radius: var(--radius-sm);
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.video-grid figcaption {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--dataset-muted);
-  margin-top: 8px;
 }
 
 /* Open Source Project Cards */
@@ -682,6 +710,54 @@ main,
 .project-card a {
   font-size: 13.5px;
   font-weight: 600;
+}
+
+/* Current research */
+.embodied-note {
+  display: grid;
+  grid-template-columns: 1fr 25%;
+  align-items: center;
+  gap: 4%;
+  margin-bottom: 48px;
+  padding: 30px 4%;
+  border-radius: var(--radius-lg);
+  background: var(--surface-soft);
+}
+
+.embodied-note .tag {
+  margin-bottom: 8px;
+}
+
+.embodied-note h2 {
+  font: 400 clamp(28px, 3vw, 36px)/1.2 Georgia, serif;
+  margin-bottom: 14px;
+}
+
+.embodied-note p {
+  color: var(--ink-secondary);
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 10px 0 0;
+}
+
+.embodied-note img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 640px) {
+  .embodied-note {
+    grid-template-columns: 1fr;
+    padding: 24px;
+    gap: 18px;
+    margin-bottom: 36px;
+  }
+
+  .embodied-note img {
+    width: min(70%, 190px);
+    justify-self: center;
+  }
 }
 
 /* News */
@@ -1134,7 +1210,23 @@ main,
     padding: 56px 0 52px;
   }
 
-  .research-grid,
+  .portrait {
+    width: 72%;
+  }
+
+  .dataset,
+  .demos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dataset img {
+    height: auto;
+  }
+
+  .demos {
+    gap: 16px;
+  }
+
   .project-grid,
   .playground-grid {
     grid-template-columns: 1fr;
@@ -1161,35 +1253,59 @@ main,
   }
 
   .header-inner {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 12px;
-    padding-top: 14px;
-    padding-bottom: 14px;
+    gap: 8px;
+    min-height: 60px;
+  }
+
+  .wordmark-sub {
+    display: none;
   }
 
   .header-actions {
-    justify-content: space-between;
-    gap: 12px;
+    flex: 1;
+    gap: 8px;
+    padding-block: 6px;
   }
 
   .site-nav {
-    gap: 10px 14px;
+    display: grid;
+    flex: 1;
+    grid-template-columns: repeat(3, auto);
+    justify-content: space-evenly;
+    gap: 0 5px;
+    text-align: center;
   }
 
   .site-nav a {
-    font-size: 12.5px;
+    font-size: clamp(11px, 3.2vw, 13px);
+    padding: 4px 0;
+    white-space: nowrap;
+  }
+
+  .hero .lead {
+    text-wrap: balance;
   }
 
   .hero {
     grid-template-columns: 1fr;
-    gap: 26px;
-    padding: 40px 0 44px;
+    gap: 22px;
+    padding: 32px 0 40px;
   }
 
   .portrait {
     grid-row: 1;
     width: 112px;
+  }
+
+  .eyebrow,
+  .name-lockup {
+    justify-content: center;
+    text-align: center;
+    margin-bottom: 12px;
+  }
+
+  .links {
+    gap: 12px 16px;
   }
 
   .portrait-frame {
@@ -1202,10 +1318,6 @@ main,
     border-radius: 50%;
   }
 
-  .portrait figcaption {
-    display: none;
-  }
-
   .section {
     padding: 44px 0;
   }
@@ -1215,16 +1327,27 @@ main,
     gap: 6px;
   }
 
-  .featured,
-  .video-grid {
+  .featured {
     grid-template-columns: 1fr;
   }
 
-  .video-grid video {
-    aspect-ratio: 16 / 9;
+  .dataset-copy {
+    padding: 22px;
   }
 
-  .dataset,
+  .dataset-btn {
+    padding: 9px 11px;
+  }
+
+  .dataset-links {
+    gap: 10px 12px;
+  }
+
+  .demo-controls button {
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+
   .feature,
   .contact {
     padding: 24px;
@@ -1245,9 +1368,9 @@ main,
     overflow-wrap: anywhere;
   }
 
+  /* The sticky wordmark and footer link already return to the top. */
   .back-to-top {
-    right: 16px;
-    bottom: 16px;
+    display: none;
   }
 }
 

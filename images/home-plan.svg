@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 178" fill="none">
+  <title>A route through three rooms</title>
+  <g stroke="#679888" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M103 165H9V13H251V165H137M143 13V52M143 82V165M143 92H150M179 92H251"/>
+    <g stroke-width="1.4" fill="#78b49e" fill-opacity=".15">
+      <rect x="20" y="24" width="67" height="26" rx="5"/>
+      <path d="M28 49V32H79V49M54 32V49"/>
+      <rect x="32" y="61" width="43" height="16" rx="8"/>
+      <rect x="22" y="124" width="47" height="31" rx="3"/>
+      <path d="M31 124V118H41V124M50 124V118H60V124M31 155V160H41V155M50 155V160H60V155"/>
+      <rect x="183" y="24" width="57" height="48" rx="3"/>
+      <path d="M217 24V72M221 43V30H235V43ZM221 66V53H235V66Z"/>
+      <path d="M228 103H240V154H185V142H228Z"/>
+      <rect x="201" y="145" width="14" height="6" rx="2"/>
+    </g>
+  </g>
+  <path d="M118 157V121Q118 104 101 104H64Q51 104 51 95T64 86H101Q118 86 118 69Q118 65 129 65H164V128Q164 136 172 131L196 115" stroke="#399f83" stroke-width="2.5" stroke-dasharray="4 6" stroke-linecap="round"/>
+  <g fill="#1d6b58" stroke="#c1efdb" stroke-width="2">
+    <circle cx="51" cy="95" r="5"/>
+    <circle cx="164" cy="65" r="5"/>
+    <circle cx="196" cy="115" r="5"/>
+    <circle cx="118" cy="155" r="12"/>
+  </g>
+  <path d="M113 159L118 149 123 159 118 157Z" fill="#eafff7"/>
+</svg>

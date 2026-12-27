@@ -1,8 +1,8 @@
 ---
 layout: research
 permalink: /
-title: "Shiyue Zhao — Embodied Intelligence"
-excerpt: "Shiyue Zhao at Huawei. Research in embodied intelligence, with a background in VLA systems, robot decision-making and control, and reinforcement learning."
+title: "Shiyue Zhao — Autonomous Driving and Robotics"
+excerpt: "Shiyue Zhao’s research on autonomous driving, collision avoidance and vehicle control. Explore the Extreme Driving Dataset, experiments, open-source tools and publications."
 author_profile: false
 redirect_from:
   - /about/
@@ -12,14 +12,15 @@ redirect_from:
   <div class="hero-copy">
     <p class="eyebrow">Huawei · Embodied Intelligence</p>
     <div class="name-lockup">
-      <h1 id="hero-name">Shiyue Zhao</h1>
+      <h1 id="hero-name">Shiyue <em>Zhao</em></h1>
       <span class="chinese-name" lang="zh">赵世越</span>
     </div>
-    <p class="lead">Learning to act in the physical world.</p>
-    <p class="bio">I am currently at <strong>Huawei</strong>, working on <strong>embodied intelligence</strong>. My research background connects vision-language-action (VLA) systems, robot decision-making and control, and reinforcement learning.</p>
-    <p class="bio meta-bio">Ph.D., Tsinghua University (2026) · Former Visiting Scholar, University of Michigan, Ann Arbor.</p>
+    <p class="lead">Autonomous driving and robotics</p>
+    <p class="bio">At Huawei, I work on <a href="#embodied-intelligence">embodied intelligence</a>, focusing on ultra-long-horizon task decomposition and long-term memory for robots.</p>
+    <p class="bio">My research at Tsinghua focused on <a href="#shared-driving">human–machine collaboration for collision avoidance</a> and <a href="#drift-control">drift control</a> for autonomous electric vehicles.</p>
+    <p class="bio meta-bio">Ph.D., Tsinghua University (2026) · Former visiting scholar, University of Michigan</p>
     <div class="links">
-      <a class="button" href="#research">Explore research ↓</a>
+      <a class="button" href="#research">Selected projects ↓</a>
       <a class="text-link" href="https://scholar.google.com.hk/citations?user=3OsNp5wAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar ↗</a>
       <a class="text-link" href="https://github.com/sean-shiyuez" target="_blank" rel="noopener">GitHub ↗</a>
       <a class="text-link" href="https://www.researchgate.net/profile/Shiyue-Zhao" target="_blank" rel="noopener">ResearchGate ↗</a>
@@ -30,53 +31,42 @@ redirect_from:
     <div class="portrait-frame">
       <img src="{{ '/images/Photo_Sean.png' | relative_url }}" alt="Portrait of Shiyue Zhao" width="270" height="338">
     </div>
-    <figcaption>Research · Learning · Real-world systems</figcaption>
   </figure>
 </section>
 
 <section class="section" id="research" aria-labelledby="heading-research">
-  <div class="section-head">
-    <h2 id="heading-research">Research interests</h2>
-    <span class="section-index">01 / Directions</span>
-  </div>
-  <p class="section-intro">My current focus is embodied intelligence, building on earlier work in autonomous driving, wheeled robots, and learning-based control.</p>
-  <div class="research-grid">
-    <article class="research-card">
-      <span class="number">01 — CURRENT FOCUS</span>
-      <h3>Embodied intelligence</h3>
-      <p>Intelligent systems that connect perception and action through interaction with the physical world.</p>
-    </article>
-    <article class="research-card">
-      <span class="number">02 — MODELS &amp; DATA</span>
-      <h3>Vision, language &amp; action</h3>
-      <p>VLA systems and multimodal driving data, connecting visual observations with decision-making and control.</p>
-    </article>
-    <article class="research-card">
-      <span class="number">03 — LEARNING &amp; CONTROL</span>
-      <h3>Reliable robot behavior</h3>
-      <p>Reinforcement learning, safety-aware decisions, and control for wheeled robots and autonomous vehicles.</p>
-    </article>
-  </div>
-</section>
+  <h2 id="heading-research" class="sr-only">Selected projects</h2>
+  <article class="dataset" id="selected-work">
+    <div class="dataset-copy">
+      <span class="tag">01 / Tsinghua University</span>
+      <h3>Extreme Driving Dataset</h3>
+      <p>Our team recorded 589 episodes across six driving scenarios, including emergency maneuvers, rain and snow. Images, depth, LiDAR and vehicle dynamics are synchronized at 4 Hz.</p>
+      <div class="dataset-links">
+        <a class="dataset-btn" href="https://sean-shiyuez.github.io/extreme-driving-dataset-web/" target="_blank" rel="noopener">Project page ↗</a>
+        <a class="dataset-link" href="https://huggingface.co/datasets/Stary108/Extreme_Driving_Conditions_Dataset" target="_blank" rel="noopener">Hugging Face ↗</a>
+        <a class="dataset-link" href="#driving-demos">Demos ↓</a>
+      </div>
+    </div>
+    <img src="{{ '/images/driving-platform.jpg' | relative_url }}" alt="Tsinghua University’s instrumented test vehicle on the track" width="1672" height="978">
+  </article>
 
-<section class="section" id="selected-work" aria-labelledby="heading-selected">
   <div class="section-head">
-    <h2 id="heading-selected">Selected work</h2>
-    <span class="section-index">02 / From methods to real vehicles</span>
+    <h2>Driving safety and control</h2>
+    <span class="section-index">02 / Selected papers</span>
   </div>
   <div class="featured">
-    <article class="feature">
+    <article class="feature" id="shared-driving">
       <span class="tag">Safety &amp; human–machine interaction · 2026</span>
       <h3>Shared driving for collision avoidance</h3>
-      <p>Human–machine shared driving based on Hamilton–Jacobi reachability, published in <em>Accident Analysis &amp; Prevention</em>.</p>
+      <p>When should a vehicle intervene to avoid a collision? We used Hamilton–Jacobi reachability to study how a driver and a vehicle can share control. <em>Accident Analysis &amp; Prevention</em>.</p>
       <div class="card-links">
         <a href="https://drive.google.com/file/d/1zrZ0ZPJS5UX9MVdQ6cAzYre4s9EQJ_jt/view" target="_blank" rel="noopener">Read the paper ↗</a>
       </div>
     </article>
-    <article class="feature">
+    <article class="feature" id="drift-control">
       <span class="tag">Learning &amp; vehicle control · 2025</span>
       <h3>Drift cornering in the real world</h3>
-      <p>Drift cornering control and real-vehicle deployment for electric vehicles, published in <em>IEEE Transactions on Industrial Electronics</em>.</p>
+      <p>We developed a controller for drift cornering and tested it on an electric vehicle. <em>IEEE Transactions on Industrial Electronics</em>.</p>
       <div class="card-links">
         <a href="https://drive.google.com/file/d/1GrKSinggEeKKaEKbSS2YadCUwpVo8Nam/view" target="_blank" rel="noopener">Read the paper ↗</a>
         <a href="https://www.youtube.com/watch?v=5wp67FcpfL8" target="_blank" rel="noopener">Watch experiments ↗</a>
@@ -90,39 +80,18 @@ redirect_from:
     <h2 id="heading-projects">Open source &amp; datasets</h2>
     <span class="section-index">03 / Resources for research</span>
   </div>
-  <article class="dataset">
-    <div class="dataset-head">
-      <div>
-        <span class="tag">Featured dataset · Multimodal driving</span>
-        <h3>Extreme Driving Dataset</h3>
-        <p>Driving observations paired with rich chassis dynamics, including raw IMU and GPS heading, for limit-handling research and VLA model training. Six scenario categories span normal driving, complex traffic, critical situations, low light, rain, and snow.</p>
-      </div>
-      <div class="dataset-links">
-        <a class="dataset-btn" href="https://sean-shiyuez.github.io/extreme-driving-dataset-web/" target="_blank" rel="noopener">Explore the project ↗</a>
-        <a class="dataset-link" href="https://huggingface.co/datasets/Stary108/Extreme_Driving_Conditions_Dataset" target="_blank" rel="noopener">Dataset on Hugging Face ↗</a>
-      </div>
+  <div class="demos" id="driving-demos">
+    <div class="demo-copy">
+      <h3>Trajectory prediction</h3>
+      <p>Compare the predicted path in blue with the recorded path in green for three clips from the Extreme Driving Dataset.</p>
+      <div class="demo-controls" role="group" aria-label="Select a driving clip" hidden></div>
     </div>
-    <div class="video-grid">
-      <figure>
-        <video controls muted loop playsinline preload="none" aria-label="Complex traffic driving example">
-          <source src="videos/Complex_Traffic_Driving1_h264.mp4" type="video/mp4">
-        </video>
-        <figcaption>01 / Complex traffic</figcaption>
-      </figure>
-      <figure>
-        <video controls muted loop playsinline preload="none" aria-label="Critical driving example">
-          <source src="videos/Critical_Driving2_h264.mp4" type="video/mp4">
-        </video>
-        <figcaption>02 / Critical driving</figcaption>
-      </figure>
-      <figure>
-        <video controls muted loop playsinline preload="none" aria-label="Snow driving example">
-          <source src="videos/snow_h264.mp4" type="video/mp4">
-        </video>
-        <figcaption>03 / Snow driving</figcaption>
-      </figure>
+    <div class="demo-videos">
+      <video controls muted loop playsinline preload="metadata" aria-label="Emergency avoidance" src="videos/Critical_Driving2_h264.mp4"></video>
+      <video controls muted loop playsinline preload="metadata" aria-label="Right turn" src="videos/Complex_Traffic_Driving1_h264.mp4"></video>
+      <video controls muted loop playsinline preload="metadata" aria-label="Snow" src="videos/snow_h264.mp4"></video>
     </div>
-  </article>
+  </div>
 
   <div class="project-grid">
     <article class="project-card">
@@ -146,12 +115,23 @@ redirect_from:
   </div>
 </section>
 
+<section class="embodied-note" id="embodied-intelligence" aria-labelledby="heading-embodied">
+  <div>
+    <span class="tag">Current research</span>
+    <h2 id="heading-embodied">Embodied intelligence</h2>
+    <p>I also studied task decomposition and long-term memory during my time at university.</p>
+    <p><strong>Task decomposition.</strong> How can a robot break down a goal like tidying an entire home or cooking a meal into smaller steps and resume after an interruption?</p>
+    <p><strong>Long-term memory.</strong> If you tell a robot where the keys belong today, how can it remember next week and adapt when you choose a new spot?</p>
+  </div>
+  <img src="{{ '/images/home-plan.svg' | relative_url }}" width="260" height="178" alt="">
+</section>
+
 <section class="section" id="news" aria-labelledby="heading-news">
   <div class="section-head">
     <h2 id="heading-news">Research updates</h2>
     <span class="section-index">04 / News</span>
   </div>
-  <p class="news-current"><strong>Current:</strong> I am at Huawei, working on embodied intelligence.</p>
+  <p class="news-current">In May 2026, our team released the <a href="#selected-work">Extreme Driving Dataset</a> for research on autonomous driving and vehicle dynamics.</p>
   <details class="news-archive">
     <summary>Research news archive · 2024–2026</summary>
     <div class="news-list">
@@ -253,7 +233,7 @@ redirect_from:
   <div>
     <p class="eyebrow">Get in touch</p>
     <h2 id="heading-contact">Let’s exchange ideas.</h2>
-    <p>I welcome academic discussions on embodied intelligence, VLA systems, robotics, and reinforcement learning.</p>
+    <p>I welcome discussions about autonomous driving, vehicle dynamics, reinforcement learning and robotics.</p>
   </div>
   <a class="button" href="mailto:Stary132@163.com">Stary132@163.com ↗</a>
 </section>
