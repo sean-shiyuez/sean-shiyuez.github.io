@@ -983,7 +983,7 @@ main {
 .timeline {
   list-style: none;
   padding: 0;
-  margin: 0 0 36px;
+  margin: 0;
 }
 
 .timeline li {
@@ -1040,7 +1040,6 @@ main {
   margin: 18px 0 8px;
 }
 
-.honors ul,
 .services ul {
   padding-left: 18px;
   margin: 0;
@@ -1048,28 +1047,8 @@ main {
   color: var(--muted);
 }
 
-.honors li,
 .services li {
   margin-bottom: 9px;
-}
-
-.honors strong {
-  color: var(--ink);
-}
-
-.honors blockquote {
-  margin: 26px 0 0;
-  padding: 14px 18px;
-  background: var(--surface-soft);
-  border-left: 2.5px solid var(--accent);
-  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-  font-size: 13.5px;
-  line-height: 1.7;
-}
-
-.honors blockquote p {
-  margin: 0;
-  color: var(--ink-secondary);
 }
 
 /* Playground */

@@ -18,7 +18,7 @@
 A fast, responsive academic homepage built with **Jekyll** and hosted on **GitHub Pages**, extended with a small **AI Playground** of interactive WebGL / generative-art experiments.
 
 ### Features
-- **Single-page profile** — about, news, open-source code, publications, honors, education and services, all assembled from Markdown partials.
+- **Single-page profile** — about, news, open-source code, publications, education and services, all assembled from Markdown partials.
 - **One-click BibTeX** — every first-author paper has a `Cite` button that copies a ready BibTeX entry.
 - **Light / dark theme** — a toggle in the navbar; the choice is remembered via `localStorage`.
 - **Tech-styled UI** — scroll progress bar, back-to-top button, section reveal animations, and a subtle dot-grid backdrop.
@@ -33,7 +33,7 @@ A fast, responsive academic homepage built with **Jekyll** and hosted on **GitHu
 |------|---------------|
 | `_config.yml` | Site settings, author info, SEO |
 | `_pages/about.md` | Home page; pulls in the partials below |
-| `_pages/includes/` | Content sections: `intro`, `news`, `projects`, `pub`, `honors`, `others` |
+| `_pages/includes/` | Content sections: `intro`, `news`, `projects`, `pub`, `others` |
 | `_data/navigation.yml` | Top navigation menu |
 | `_includes/`, `_layouts/`, `_sass/` | Theme machinery (header, sidebar, styles) |
 | `assets/css/main.scss` | Custom design + theming + interactions |
@@ -59,7 +59,7 @@ bash run_server.sh      # → bundle exec jekyll liveserve
 基于 **Jekyll** 构建、部署在 **GitHub Pages** 上的个人学术主页，并额外加入了一个交互式 **AI Playground**（WebGL / 生成艺术小实验）。
 
 ### 功能特性
-- **单页个人主页** —— 关于我、新闻、开源代码、论文、荣誉、教育与学术服务，全部由 Markdown 片段拼装而成。
+- **单页个人主页** —— 关于我、新闻、开源代码、论文、教育与学术服务，全部由 Markdown 片段拼装而成。
 - **一键复制 BibTeX** —— 每篇第一作者论文都带 `Cite` 按钮，点击即复制现成的 BibTeX 条目。
 - **明 / 暗主题切换** —— 导航栏按钮切换，选择通过 `localStorage` 记忆。
 - **科技感界面** —— 滚动进度条、回到顶部按钮、区块入场动画、淡点阵背景。
@@ -74,7 +74,7 @@ bash run_server.sh      # → bundle exec jekyll liveserve
 |------|------|
 | `_config.yml` | 站点设置、作者信息、SEO |
 | `_pages/about.md` | 主页，引入下面的内容片段 |
-| `_pages/includes/` | 内容区块：`intro` `news` `projects` `pub` `honors` `others` |
+| `_pages/includes/` | 内容区块：`intro` `news` `projects` `pub` `others` |
 | `_data/navigation.yml` | 顶部导航菜单 |
 | `_includes/`、`_layouts/`、`_sass/` | 主题机制（页头、侧栏、样式） |
 | `assets/css/main.scss` | 自定义设计、主题与交互 |

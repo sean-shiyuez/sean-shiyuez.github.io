@@ -193,29 +193,25 @@ redirect_from:
           <span>School of Traffic and Transportation Engineering</span>
         </li>
       </ol>
-      <div class="services">
-        <h3>Academic service</h3>
-        <div class="service-group">
-          <h4>Journal reviewer</h4>
-          <ul>
-            <li>ISA Transactions</li>
-            <li>IEEE Transactions on Industrial Electronics</li>
-            <li>Proceedings of the Institution of Mechanical Engineers, Part D: Journal of Automobile Engineering</li>
-            <li>Scientific Reports</li>
-          </ul>
-        </div>
-        <div class="service-group">
-          <h4>Conference reviewer</h4>
-          <ul>
-            <li>Chinese Automation Congress</li>
-            <li>IEEE International Conference on Unmanned Systems</li>
-          </ul>
-        </div>
-      </div>
     </div>
-    <div class="honors">
-      <h3>Honors &amp; awards</h3>
-{% capture honors %}{% include_relative includes/honors.md %}{% endcapture %}{{ honors | remove_first: '# 🎖 Honors and Awards' | markdownify }}
+    <div class="services">
+      <h3>Academic service</h3>
+      <div class="service-group">
+        <h4>Journal reviewer</h4>
+        <ul>
+          <li>ISA Transactions</li>
+          <li>IEEE Transactions on Industrial Electronics</li>
+          <li>Proceedings of the Institution of Mechanical Engineers, Part D: Journal of Automobile Engineering</li>
+          <li>Scientific Reports</li>
+        </ul>
+      </div>
+      <div class="service-group">
+        <h4>Conference reviewer</h4>
+        <ul>
+          <li>Chinese Automation Congress</li>
+          <li>IEEE International Conference on Unmanned Systems</li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
