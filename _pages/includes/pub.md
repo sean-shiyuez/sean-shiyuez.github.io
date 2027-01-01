@@ -7,8 +7,6 @@
 
 - Liu Q, Huang H, **Zhao S**, et al. [RiskNet: interaction-aware risk forecasting for autonomous driving in long-tail scenarios](https://arxiv.org/pdf/2504.15541)[J]. Transportation Research Part E: Logistics and Transportation Review, 2026, 205: 104478.
 
-- **Zhao S**, Zhang J, Jiang Y, et al. [Tire-Road friction coefficients adaptive estimation through image and vehicle dynamics integration](https://drive.google.com/file/d/1zTifikSaW06fIksXDjQr9h7dws8O3gsA/view?usp=share_link)[J]. Mechanical Systems and Signal Processing, 2025, 224: 112039. <button class="cite-btn" data-bib="zhao2025mssp">📋 Cite</button>
-
 - **Zhao S**, Zhang J, Masoud N, et al. [Drift Cornering Control and Real-Vehicle Deployment for Electric Vehicles](https://drive.google.com/file/d/1GrKSinggEeKKaEKbSS2YadCUwpVo8Nam/view?usp=sharing)[J]. *IEEE Transactions on Industrial Electronics*, 2025, 72(12): 13509-13520. <button class="cite-btn" data-bib="zhao2025tie">📋 Cite</button>
 
 - **Zhao S**, Zhang J, He C, et al. [Autonomous vehicle extreme control for emergency collision avoidance via Reachability-Guided reinforcement learning](https://drive.google.com/file/d/1dHCw_m89mbfJl-yPkBv-qhTq8YIDRSsJ/view?usp=share_link)[J]. Advanced Engineering Informatics, 2024, 62: 102801. <button class="cite-btn" data-bib="zhao2024aei">📋 Cite</button>
@@ -58,16 +56,6 @@
   pages   = {108474},
   year    = {2026},
   doi     = {10.1016/j.aap.2026.108474}
-}</pre>
-
-<pre id="bib-zhao2025mssp" style="display:none">@article{zhao2025tireroad,
-  author  = {Zhao, Shiyue and Zhang, Junzhi and Jiang, Yuhong and He, Chengkun and Han, Jinheng},
-  title   = {Tire-Road friction coefficients adaptive estimation through image and vehicle dynamics integration},
-  journal = {Mechanical Systems and Signal Processing},
-  volume  = {224},
-  pages   = {112039},
-  year    = {2025},
-  doi     = {10.1016/j.ymssp.2024.112039}
 }</pre>
 
 <pre id="bib-zhao2025tie" style="display:none">@article{zhao2025drift,
